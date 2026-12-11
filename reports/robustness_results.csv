@@ -1,0 +1,13 @@
+variant,normalize,recall,false_alarm_rate,balanced_acc
+clean,False,0.971,0.052,0.96
+clean,True,0.971,0.052,0.96
+ALL CAPS (sanity check),False,0.971,0.052,0.96
+ALL CAPS (sanity check),True,0.971,0.052,0.96
+spaced letters,False,0.906,0.141,0.882
+spaced letters,True,0.971,0.052,0.96
+dots/underscores/dashes,False,0.951,0.364,0.793
+dots/underscores/dashes,True,0.964,0.046,0.959
+leetspeak,False,0.917,0.149,0.884
+leetspeak,True,0.981,0.093,0.944
+leetspeak + spaced,False,0.881,0.243,0.819
+leetspeak + spaced,True,0.977,0.075,0.951
