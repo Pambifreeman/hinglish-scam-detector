@@ -11,3 +11,19 @@
 - Same data with the TF-IDF baseline: gold 0.656 -> 0.720 at x5. The transformer benefits more once the data covers the cases.
 - Side effect: Hinglish promos missed more often (gold promo_hin 0.96 -> 0.76).
 - Next priority: human-written data (gold v2 / more dev data), plus obfuscation robustness.
+
+## Confidence intervals (3-seed averaged HingBERT, 2,000 bootstrap resamples, balanced accuracy)
+
+| Eval set | Comparison | Difference | 95% CI |
+|---|---|---|---|
+| dev_hard (60, human) | x1 minus x0 | +0.090 | [0.029, 0.163] |
+| dev_hard | x5 minus x0 | +0.069 | [-0.014, 0.157] |
+| dev_hard | x10 minus x0 | +0.035 | [-0.042, 0.116] |
+| dev_hard | x5 minus baseline x5 | +0.049 | [-0.090, 0.183] |
+| gold v1 (326) | x1 minus x0 | +0.125 | [0.084, 0.167] |
+| gold v1 | x5 minus x0 | +0.173 | [0.125, 0.219] |
+| gold v1 | x10 minus x0 | +0.133 | [0.088, 0.177] |
+| gold v1 | x5 minus baseline x5 | +0.125 | [0.079, 0.173] |
+
+The gains are clear on gold (LLM-written, same style as the augmentation) and likely but not proven on the human-written dev set.
+The three weights can't be ranked with 60 dev messages.
