@@ -8,3 +8,18 @@ Approach: fine-tune pretrained language models and compare them against classica
 Success measure: F1 metric on scam class and report on precision (of messages flagged as scams, how many really were) and recall (of real scams, how many were caught)
 
 Gold test set: ~320 messages, seeded by hand and expanded with LLM-generated variations. Not real traffic. An origin column separates hand-written from LLM-assisted messages, and results are also reported on the hand-written subset.
+
+## Data
+
+| Dataset | Size | Written by | Used for |
+|---|---|---|---|
+| Public mix v1 | 10,705 messages (7,154 train / 1,485 val / 2,066 test) | Public SMS spam datasets (compiled in `sidzzz07/scamshield-dataset`) | Training, validation, public test |
+| Targeted augmentation v1 | 222 messages | LLM-written | Training (repeated 5x) |
+| dev_hard v1 | 60 messages | Real life examples | Choosing the augmentation weight |
+| Gold v1 | 326 messages | Author (17) and LLM-expanded (309) | Final evaluation only |
+
+- Public mix is not redistributed here. `notebooks/02-data-audit.ipynb` rebuilds it from the sources, with exact deduplication,
+  near-duplicate grouping, and capped template families. See `reports/data_audit_notes.md` for what was wrong with the raw data.
+- Gold and dev_hard were never used for training. The augmentation categories were chosen after looking at gold's error patterns,
+  so gold is no longer a fully blind test; dev_hard is the more independent check but has only 60 messages.
+- Details and column descriptions: `data/README.md`.
