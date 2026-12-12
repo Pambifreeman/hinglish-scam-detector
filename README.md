@@ -21,10 +21,5 @@ Gold test set: ~320 messages, seeded by hand and expanded with LLM-generated var
 - Public mix is not redistributed here. `notebooks/02-data-audit.ipynb` rebuilds it from the sources, with exact deduplication,
   near-duplicate grouping, and capped template families. See `reports/data_audit_notes.md` for what was wrong with the raw data.
 - Gold and dev_hard were never used for training. The augmentation categories were chosen after looking at gold's error patterns,
-- ## data/dev/dev_hard_v1.csv (60 messages)
-Real-world messages: about 20 received by the author on their own phone (personal details removed) and the rest reproduced or adapted
-from public government scam advisories (see the `source` column). 12 each of legit_link, legit_alert, scam_warning, scam_alert_nolink,
-scam_link_lookalike; at least half Hinglish. Live links replaced with inert look-alikes.
-Caveats: tiny; legit messages come from one person's inbox, and advisory scams are the classic examples authorities choose to publish.
-Checked against train, gold, and the augmentation set: highest similarity 0.76, none above 0.8.
+| dev_hard v1 | 60 messages | Real-world messages: [N1] received by the author (personal details removed) and [N2] reproduced or adapted from public government scam advisories | Choosing the augmentation weight |
 - Details and column descriptions: `data/README.md`.
