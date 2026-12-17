@@ -29,7 +29,18 @@ Training data: ScamShield compilation (English SMS plus largely synthetic Hingli
 on one side of the split; 222 targeted LLM-written hard cases repeated 5x.
 
 ## Data
-[Paste the Data section from last time.]
+| Dataset | Size | Written by | Used for |
+|---|---|---|---|
+| Public mix v1 | 10,705 messages (7,154 train / 1,485 val / 2,066 test) | Public SMS spam datasets (compiled in `sidzzz07/scamshield-dataset`) | Training, validation, public test |
+| Targeted augmentation v1 | 222 messages | LLM-written | Training (repeated 5x) |
+| dev_hard v1 | 60 messages | Real life examples | Choosing the augmentation weight |
+| Gold v1 | 326 messages | Author (17) and LLM-expanded (309) | Final evaluation only |
+
+- Public mix is not redistributed here. `notebooks/02-data-audit.ipynb` rebuilds it from the sources, with exact deduplication,
+  near-duplicate grouping, and capped template families. See `reports/data_audit_notes.md` for what was wrong with the raw data.
+- Gold and dev_hard were never used for training. The augmentation categories were chosen after looking at gold's error patterns,
+| dev_hard v1 | 60 messages | Real-world messages: [N1] received by the author (personal details removed) and [N2] reproduced or adapted from public government scam advisories | Choosing the augmentation weight |
+- Details and column descriptions: `data/README.md`.
 
 ## Repository guide
 | Path | Contents |
