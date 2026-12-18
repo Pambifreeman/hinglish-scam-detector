@@ -69,6 +69,9 @@ side of the split, plus 222 targeted LLM-written hard cases repeated 5 times.
 - Public Hinglish training data is mostly synthetic; gold is LLM-assisted; the real-world set has only 60 messages.
 - Promotional spam and scams are one class. No handling of look-alike Unicode, hidden characters, or text in images.
 - Not for automatic blocking or security decisions.
+- On the 60 real-world messages, 20 of 36 legit messages were flagged (56%), mostly official-sounding service reminders (often in Hinglish),
+  operator and fintech notices, and scam advisories; a few were marketing-flavored messages on the boundary of the "unwanted" definition.
+- Scams in the real-world set were caught well (21 of 24), so the weakness is false alarms rather than missed scams.
 
 ## Credits
 HingBERT (L3Cube, CC BY 4.0): Nayak & Joshi (2022), https://aclanthology.org/2022.wildre-1.2.
